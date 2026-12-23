@@ -15,7 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2233'/%3E%3Cpath d='M5 21 12 9l5 8 3-4 7 8z' fill='%23ff6b4a'/%3E%3Cpath d='M5 24h22v2H5z' fill='%23ffc04d'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/rubik.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/app.js">
+<link rel="preload" href="assets/still.webp" as="image" media="(min-width:861px)" fetchpriority="high">
+<link rel="preload" href="assets/still-small.webp" as="image" media="(max-width:860px)" fetchpriority="high">
+<link rel="modulepreload" href="assets/app.js?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Sharif Jeelani","jobTitle":"Full Stack Developer","email":"mailto:akhoonsharif@gmail.com","url":"https://sharifjeelani.github.io/portfolio/","sameAs":["https://linkedin.com/in/sharif-jeelani"],"address":{"@type":"PostalAddress","addressLocality":"Srinagar","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Kashmir"}}
 </script>
@@ -29,8 +31,9 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
 a{color:inherit;text-underline-offset:.2em}
 button,input,textarea{font:inherit}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
-#world{position:fixed;inset:0;width:100%;height:100lvh;opacity:0;transition:opacity 1s;display:block}
+#world{position:fixed;inset:0;width:100%;height:100lvh;opacity:0;transition:opacity .6s;display:block}
 .ready #world{opacity:1}
+.still{position:fixed;inset:0;height:100lvh;background:url(assets/still.webp) center/cover}
 .shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,16,26,.93) 0,rgba(5,16,26,.86) 30%,rgba(5,16,26,0) 58%);opacity:calc(1 - var(--hero))}
 .shade.low{background:linear-gradient(0deg,rgba(5,16,26,.95) 0,rgba(5,16,26,.8) 20%,rgba(5,16,26,0) 38%);opacity:var(--hero)}
 .skip{position:absolute;left:12px;top:-90px;z-index:9;background:var(--text);color:var(--ink);padding:12px 18px}.skip:focus{top:12px}
@@ -40,14 +43,15 @@ header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
 nav{display:flex;gap:clamp(16px,2.4vw,34px)}
 nav a{border-bottom:3px solid transparent;transition:border-color .2s}nav a:hover,nav a[aria-current]{border-color:var(--coral)}
 main{position:relative}
-section{min-height:135svh;display:flex;align-items:center;padding:110px max(6vw,18px)}
+section{min-height:120svh;display:flex;align-items:center;padding:110px max(6vw,18px)}
 .panel{width:min(480px,38vw)}
 h1,h2{font-weight:800;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
 h1{font-size:clamp(32px,3.1vw,48px)}
 h2{font-size:clamp(34px,3.5vw,54px);margin-bottom:18px}
 .where{color:var(--sun);font-weight:500;margin-bottom:10px}
-.panel>p+p{margin-top:12px}
+.panel>p+p,.did+p{margin-top:12px}
 .soft{color:var(--soft)}
+.wide{width:min(560px,42vw)}.wide h2{font-size:clamp(32px,3vw,46px)}.wide .demo p{min-height:0}
 .big{display:block;font-weight:800;font-size:clamp(72px,7.6vw,118px);line-height:.95;letter-spacing:-.05em;color:var(--coral);margin-top:22px}
 .big+p{font-weight:600;font-size:20px}
 .stackline{margin-top:16px;color:var(--soft);font-size:16px}
@@ -55,8 +59,8 @@ h2{font-size:clamp(34px,3.5vw,54px);margin-bottom:18px}
 .btn:hover{background:var(--text);color:var(--ink);transform:translateY(-2px)}.btn:active{transform:none}
 .btn.main{background:var(--coral);border-color:var(--coral);color:var(--ink)}.btn.main:hover{background:var(--text);border-color:var(--text)}
 .demo{margin-top:24px}.demo p{margin-top:12px;font-size:16px;color:var(--soft);min-height:3.2em}
-[id]:is(section):not(#top){scroll-margin-top:-17svh}#contact:is(section):not(#top){scroll-margin-top:0}
-#top{min-height:150svh;align-items:flex-start;padding-top:0;padding-bottom:0}
+[id]:is(section):not(#top){scroll-margin-top:-10svh}#contact:is(section):not(#top){scroll-margin-top:0}
+#top{min-height:130svh;align-items:flex-start;padding-top:0;padding-bottom:0}
 #top .panel{width:100%;height:100svh;display:flex;align-items:flex-end;justify-content:space-between;gap:24px 5vw;padding-bottom:max(5vh,28px)}
 #top .panel>div:first-child{max-width:760px}#top .panel>div:last-child{max-width:430px}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
@@ -80,6 +84,8 @@ textarea{min-height:96px;resize:vertical;display:block}[aria-invalid=true]{outli
 footer{position:relative;padding:22px max(6vw,18px);background:var(--bg);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;align-items:center}footer a{min-height:44px;display:inline-flex;align-items:center}
 .flat #world{display:none}.flat .demo{display:none}
 @media(max-width:860px){
+ .still{background-image:url(assets/still-small.webp)}
+ .wide.panel{width:100%}
  header{padding-block:6px;flex-wrap:wrap;gap:0 16px;background:linear-gradient(rgba(5,16,26,.88) 60%,rgba(5,16,26,0));padding-bottom:16px}nav{gap:18px}
  .shade{display:none}.shade.low{display:block}
  section{min-height:0;padding:56svh 12px 22svh;align-items:flex-end}
@@ -95,6 +101,7 @@ footer{position:relative;padding:22px max(6vw,18px);background:var(--bg);display
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="still"></div>
 <canvas id="world" aria-hidden="true"></canvas>
 <div class="shade"></div><div class="shade low"></div>
 <header><a class="me" href="#top">Sharif Jeelani</a><nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#stack">Stack</a><a href="#contact">Contact</a></nav></header>
@@ -102,17 +109,18 @@ footer{position:relative;padding:22px max(6vw,18px);background:var(--bg);display
 <section data-stop data-nav="top" id="top"><div class="panel"><div><h1>Sharif Jeelani builds finance, retail and AI software.</h1></div><div><p>Full stack developer in Srinagar, with 5+ years of scalable web apps behind me. Scroll to tour my work around Dal Lake.</p><div class="go"><a class="btn main" href="#work">Start the tour</a><a class="btn" href="#contact">Contact me</a></div></div></div></section>
 <section data-stop data-nav="top"><div class="panel"><h2>Results clients can count</h2><dl class="counts"><div><dt>years of development experience</dt><dd>5+</dd></div><div><dt>business clients served</dt><dd>10+</dd></div><div><dt>production feature modules shipped</dt><dd>15+</dd></div></dl><ul class="cuts"><li style="--p:60%"><span>Less manual messaging</span><b>60%</b><i></i></li><li style="--p:40%"><span>Faster API responses</span><b>40%</b><i></i></li><li style="--p:35%"><span>Fewer support tickets</span><b>35%</b><i></i></li><li style="--p:30%"><span>Faster page loads</span><b>30%</b><i></i></li></ul></div></section>
 <section data-stop data-nav="work" id="work"><div class="panel"><p class="where">STC, point of sale</p><h2>One till for the whole shop</h2><p>Retail clients needed billing, transactions and stock in one place. I designed and deployed a cloud POS from scratch, with real-time inventory, billing, invoicing and barcode generation.</p><p class="stackline">Angular, TypeScript, PHP, PostgreSQL</p><div class="demo"><button class="btn" type="button" data-do="sell">Sell something</button><p role="status">Or click the goods on the counter.</p></div></div></section>
-<section data-stop data-nav="work"><div class="panel"><p class="where">STC, finance platform</p><h2>Invoices that chase themselves</h2><p>A cloud finance platform for 10+ businesses. WhatsApp alerts and payment reminders go out on their own, behind secure APIs with role-based access and encrypted transmission.</p><span class="big">60%</span><p>less manual messaging</p><p class="stackline">Angular, PHP, PostgreSQL, WhatsApp Business API</p><div class="demo"><button class="btn" type="button" data-do="remind">Move the invoice along</button><p role="status">Sample invoice. Watch the paper planes.</p></div></div></section>
+<section data-stop data-nav="work"><div class="panel"><p class="where">STC, finance platform</p><h2>Accounting, from ledger to invoice</h2><p>A cloud finance platform for 10+ businesses. I have worked across its modules, including chart of accounts, fixed assets, invoicing and custom templates, and on invoicing and accounting for hospitals.</p><p>WhatsApp payment reminders go out on their own, behind secure APIs with role-based access.</p><span class="big">60%</span><p>less manual messaging</p><p class="stackline">Angular, PHP, PostgreSQL, WhatsApp Business API</p><div class="demo"><button class="btn" type="button" data-do="remind">Move the invoice along</button><p role="status">Sample invoice. Watch the paper planes.</p></div></div></section>
 <section data-stop data-nav="work"><div class="panel"><p class="where">Vivasvat Revolutions, AI support</p><h2>Help that answers first</h2><p>I build custom GPT chatbots into Angular and React apps, so customers get answers in context. A Node.js API handles model requests, caching and storage, and responds 40% faster.</p><span class="big">35%</span><p>fewer support tickets</p><p class="stackline">Angular, React, Node.js, OpenAI API</p><div class="demo"><button class="btn" type="button" data-do="ask">Ask the robot</button><p role="status">Sample questions. It also follows your cursor.</p></div></div></section>
+<section data-stop data-nav="work" id="territoryfox"><div class="panel wide"><p class="where">TerritoryFox, frontend developer</p><h2>Sales territory planning, on the map</h2><p>A web platform that helps sales teams design, balance and manage territories on interactive maps, using account, revenue and geographic data.</p><ul class="did"><li>Built and improved map interactions, dashboards, charts and reports.</li><li>Fixed UI and data display bugs across the planning screens.</li><li>Improved loading states, filters, popups and saved user settings.</li></ul><p>Teams can lasso, realign and merge territories, balance them, filter account pins, assign reps, export PDF reports and connect a CRM.</p><p class="stackline">JavaScript, jQuery, Leaflet, amCharts, ECharts, DataTables, Bootstrap, ASP.NET Core 3.1 (Razor, C#), SQL Server, PostgreSQL, Azure DevOps</p><div class="demo"><button class="btn" type="button" data-do="balance">Rebalance the map</button><p role="status">Sample map. Watch the hexes change hands.</p></div></div></section>
 <section data-stop data-nav="experience" id="experience" class="job"><div class="panel"><h2>Full Stack Developer and AI Integration Engineer</h2><p>Vivasvat Revolutions, Mumbai</p><p class="soft">January 2024 to present, part time</p><ul class="did"><li>Led the architecture of an enterprise app in Angular and Node.js, designed from scratch.</li><li>Deployed GPT-3.5 and GPT-4 chatbots that cut support tickets by 35%.</li><li>Built conversational workflows that respond in real time and in context.</li><li>Improved API response times by 40% through better model requests, caching and storage.</li></ul></div></section>
 <section data-stop data-nav="experience" class="job"><div class="panel"><h2>Full Stack Software Developer</h2><p>STC, Srinagar</p><p class="soft">December 2021 to present, full time</p><ul class="did"><li>Led a cloud finance platform for 10+ clients, shipping 15+ modules that grew its capabilities by over 40%.</li><li>Architected a cloud POS covering inventory, billing and transactions.</li><li>Built invoicing and barcode modules directly with stakeholders.</li><li>Secured REST APIs with role-based access, input sanitization and encryption.</li><li>Automated WhatsApp reminders, cutting manual communication by 60%.</li><li>Refactored legacy code: 30% shorter page loads, 25% fewer post-release defects.</li></ul></div></section>
 <section data-stop data-nav="experience" class="job"><div class="panel"><h2>UI Developer, freelance</h2><p>VIBGYOR Group of Schools, India</p><p class="soft">August to November 2021, part time</p><ul class="did"><li>Delivered a custom Angular web app, from requirements through deployment and post-launch support.</li><li>Designed a component-driven frontend built for reuse and easy maintenance.</li></ul></div></section>
-<section data-stop data-nav="stack" id="stack"><div class="panel"><h2>A floating market of tools</h2><dl class="tools"><div><dt>Frontend</dt><dd>Angular, React, TypeScript, JavaScript, NgRx, RxJS, HTML, CSS, PrimeNG, Ant Design, Bootstrap</dd></div><div><dt>Backend</dt><dd>Node.js, Express, PHP, REST APIs, PostgreSQL, MySQL</dd></div><div><dt>AI and automation</dt><dd>OpenAI APIs, custom chatbots, prompt engineering, WhatsApp Business API</dd></div><div><dt>Tooling</dt><dd>Git, GitHub, Bash, Figma, Jasper Reports, cloud deployment</dd></div></dl><div class="demo"><button class="btn" type="button" data-do="hop">Make the crates jump</button><p role="status">Or click any crate on the boats.</p></div></div></section>
+<section data-stop data-nav="stack" id="stack"><div class="panel"><h2>A floating market of tools</h2><dl class="tools"><div><dt>Frontend</dt><dd>Angular, React, TypeScript, JavaScript, NgRx, RxJS, HTML, CSS, jQuery, Leaflet, amCharts, ECharts, PrimeNG, Ant Design, Bootstrap</dd></div><div><dt>Backend</dt><dd>Node.js, Express, PHP, ASP.NET Core, C#, REST APIs, PostgreSQL, MySQL, SQL Server</dd></div><div><dt>AI and automation</dt><dd>OpenAI APIs, custom chatbots, prompt engineering, WhatsApp Business API</dd></div><div><dt>Tooling</dt><dd>Git, GitHub, Bash, Figma, Jasper Reports, Azure DevOps, cloud deployment</dd></div></dl><div class="demo"><button class="btn" type="button" data-do="hop">Make the crates jump</button><p role="status">Or click any crate on the boats.</p></div></div></section>
 <section data-stop data-nav="stack" id="education"><div class="panel"><p class="where">University of Kashmir, 2019 to 2021</p><h2>M.Sc. in Information Technology</h2><p>My thesis, <em>Cloud Security using ElGamal Cryptosystem and Soft Computing Techniques</em>, implemented encryption algorithms to strengthen data security in the cloud.</p><p class="soft">Coursework: algorithms, data structures, databases, operating systems, JavaScript.</p><div class="demo"><button class="btn" type="button" data-do="unlock">Turn the lock</button><p role="status">The ring shows encrypted text.</p></div></div></section>
 <section data-stop data-nav="contact" id="contact"><div class="panel"><h2>Let's build something</h2><p>I'm open to new projects and roles. Write to me and a lantern goes up over the lake.</p><form id="form" novalidate><div><label for="who">Your name</label><input id="who" type="text" autocomplete="name" aria-describedby="who-e"><p class="err" id="who-e"></p></div><div><label for="what">Your message</label><textarea id="what" maxlength="1500" aria-describedby="what-e"></textarea><p class="err" id="what-e"></p></div><div class="go" style="margin:0"><button class="btn main" value="app">Open in email app</button><button class="btn" value="gmail">Gmail</button><button class="btn" value="copy">Copy</button></div><p id="said" role="status">Your message opens as a draft for you to send.</p></form><ul class="ways"><li><a href="mailto:akhoonsharif@gmail.com">akhoonsharif@gmail.com</a></li><li><button type="button" id="copy-mail">Copy email address</button></li><li><a href="tel:+919622773640">+91 96227 73640</a></li><li><a href="https://linkedin.com/in/sharif-jeelani" target="_blank" rel="noopener">LinkedIn</a></li></ul></div></section>
 </main>
 <footer><p>Sharif Jeelani, Srinagar, India</p><a href="#top">Back to the lake</a></footer>
 <noscript><style>#world{display:none}.demo{display:none}</style></noscript>
-<script type="module" src="assets/app.js"></script>
+<script type="module" src="assets/app.js?v=3"></script>
 </body>
 </html>
