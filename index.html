@@ -15,9 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2233'/%3E%3Cpath d='M5 21 12 9l5 8 3-4 7 8z' fill='%23ff6b4a'/%3E%3Cpath d='M5 24h22v2H5z' fill='%23ffc04d'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/rubik.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/still.webp?v=6" as="image" media="(min-width:861px)" fetchpriority="high">
-<link rel="preload" href="assets/still-small.webp?v=6" as="image" media="(max-width:860px)" fetchpriority="high">
-<link rel="modulepreload" href="assets/app.js?v=6">
+<link rel="preload" href="assets/still.webp?v=7" as="image" media="(min-width:861px)" fetchpriority="high">
+<link rel="preload" href="assets/still-small.webp?v=7" as="image" media="(max-width:860px)" fetchpriority="high">
+<link rel="modulepreload" href="assets/app.js?v=7">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Sharif Jeelani","jobTitle":"Full Stack Developer","email":"mailto:akhoonsharif@gmail.com","url":"https://sharifjeelani.github.io/portfolio/","sameAs":["https://linkedin.com/in/sharif-jeelani"],"address":{"@type":"PostalAddress","addressLocality":"Srinagar","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Kashmir"}}
 </script>
@@ -31,9 +31,9 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
 a{color:inherit;text-underline-offset:.2em}
 button,input,textarea{font:inherit}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
-#world{position:fixed;inset:0;width:100%;height:100lvh;opacity:0;transition:opacity .6s;display:block}
+#world{position:fixed;inset:0;width:100%;height:100lvh;opacity:0;transition:opacity .6s;display:block;transform-origin:0 0}
 .ready #world{opacity:1}
-.still{position:fixed;inset:0;height:100lvh;background:url(assets/still.webp?v=6) center/cover}
+.still{position:fixed;inset:0;height:100lvh;background:url(assets/still.webp?v=7) center/cover}
 .shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,16,26,.93) 0,rgba(5,16,26,.86) 30%,rgba(5,16,26,0) 58%);opacity:calc(1 - var(--hero))}
 .shade.low{background:linear-gradient(0deg,rgba(5,16,26,.95) 0,rgba(5,16,26,.8) 20%,rgba(5,16,26,0) 38%);opacity:var(--hero)}
 .skip{position:absolute;left:12px;top:-90px;z-index:9;background:var(--text);color:var(--ink);padding:12px 18px}.skip:focus{top:12px}
@@ -84,7 +84,7 @@ textarea{min-height:96px;resize:vertical;display:block}[aria-invalid=true]{outli
 footer{position:relative;padding:22px max(6vw,18px);background:var(--bg);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;align-items:center}footer a{min-height:44px;display:inline-flex;align-items:center}
 .flat #world{display:none}.flat .demo{display:none}
 @media(max-width:860px){
- .still{background-image:url(assets/still-small.webp?v=6)}
+ .still{background-image:url(assets/still-small.webp?v=7)}
  .wide.panel{width:100%}
  header{padding-block:6px;flex-wrap:wrap;gap:0 16px;background:linear-gradient(rgba(5,16,26,.88) 60%,rgba(5,16,26,0));padding-bottom:16px}nav{gap:18px}
  .shade{display:none}.shade.low{display:block}
@@ -121,6 +121,6 @@ footer{position:relative;padding:22px max(6vw,18px);background:var(--bg);display
 </main>
 <footer><p>Sharif Jeelani, Srinagar, India</p><a href="Sharif-Jeelani-Resume.pdf" download>Download resume</a><a href="#top">Back to the lake</a></footer>
 <noscript><style>#world{display:none}.demo{display:none}</style></noscript>
-<script type="module" src="assets/app.js?v=6"></script>
+<script type="module" src="assets/app.js?v=7"></script>
 </body>
 </html>
