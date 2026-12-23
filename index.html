@@ -123,8 +123,8 @@ footer{position:relative;padding:22px max(6vw,18px);background:var(--bg);display
 <noscript><style>#world{display:none}.demo{display:none}</style></noscript>
 <script type="module" src="assets/app.js?v=7"></script>
 <script>
-/* Footer visit count. Stays hidden if the number can't be loaded. */
-addEventListener('load',()=>fetch('https://sharifjeelani.goatcounter.com/counter/'+encodeURIComponent('/portfolio/')+'.json').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.count)return;const e=document.getElementById('visits');e.textContent='Visits: '+d.count;e.hidden=false}).catch(()=>{}));
+/* Footer visit count. Stays hidden below 100 visits, or if the number can't be loaded. */
+addEventListener('load',()=>fetch('https://sharifjeelani.goatcounter.com/counter/'+encodeURIComponent('/portfolio/')+'.json').then(r=>r.ok?r.json():null).then(d=>{if(!d||!(Number(String(d.count).replace(/\D/g,''))>=100))return;const e=document.getElementById('visits');e.textContent='Visits: '+d.count;e.hidden=false}).catch(()=>{}));
 </script>
 <script data-goatcounter="https://sharifjeelani.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
